@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anirudh Backend API — Live Playground</title>
+<style>
+  * { box-sizing: border-box; margin: 0; font-family: "Segoe UI", system-ui, sans-serif; }
+  body { background: #020617; color: #e5e7eb; padding: 32px 18px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 2rem; background: linear-gradient(90deg,#22d3ee,#7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p.sub { color: #94a3b8; margin: 8px 0 26px; }
+  .card { background: #0d1117; border: 1px solid #1e293b; border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+  .card h2 { font-size: 1.05rem; margin-bottom: 6px; }
+  code.route { color: #22d3ee; font-size: .9rem; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  input { flex: 1; min-width: 200px; background: #020617; border: 1px solid #334155; color: #e5e7eb; border-radius: 10px; padding: 11px 14px; font-size: .95rem; }
+  button { background: linear-gradient(90deg,#0891b2,#7c3aed); color: #fff; border: 0; border-radius: 10px; padding: 11px 22px; font-weight: 700; cursor: pointer; }
+  button:hover { opacity: .9; }
+  pre { background: #020617; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; margin-top: 14px; overflow-x: auto; font-size: .85rem; color: #a5f3fc; white-space: pre-wrap; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:#22c55e; margin-right:8px; }
+  footer { color:#64748b; text-align:center; margin-top: 28px; font-size:.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⚙️ Anirudh Backend API</h1>
+  <p class="sub"><span class="dot"></span>Live serverless backend on Vercel (free tier) — try every endpoint below.</p>
+
+  <div class="card">
+    <h2>💊 PharmaDemand Forecast</h2>
+    <code class="route">POST /api/forecast</code>
+    <div class="row">
+      <input id="sales" value="12,15,11,18,20,17,22" aria-label="Daily sales, comma separated" />
+      <input id="stock" type="number" value="40" style="flex:0 0 110px" aria-label="Current stock" />
+      <button onclick="runForecast()">Forecast</button>
+    </div>
+    <pre id="out-forecast">Daily sales (comma separated) + current stock → reorder &amp; expiry alerts.</pre>
+  </div>
+
+  <div class="card">
+    <h2>🧠 DocuMind Search</h2>
+    <code class="route">POST /api/search</code>
+    <div class="row">
+      <input id="query" value="emergency medicine at night" aria-label="Search query" />
+      <button onclick="runSearch()">Search</button>
+    </div>
+    <pre id="out-search">Ask a question, get ranked answers from the knowledge base.</pre>
+  </div>
+
+  <div class="card">
+    <h2>🛡️ CyberShield Password Audit</h2>
+    <code class="route">POST /api/password-audit</code>
+    <div class="row">
+      <input id="password" type="text" value="password123" aria-label="Password to audit" />
+      <button onclick="runAudit()">Audit</button>
+    </div>
+    <pre id="out-audit">Scored in memory only — never stored or logged. Try a weak and a strong one.</pre>
+  </div>
+
+  <div class="card">
+    <h2>❤️ Health Check</h2>
+    <code class="route">GET /api/health</code>
+    <div class="row"><button onclick="runHealth()">Check Server</button></div>
+    <pre id="out-health">Is the backend alive?</pre>
+  </div>
+
+  <footer>Built by Anirudh Patro · Node.js serverless functions · Deployed free on Vercel</footer>
+</div>
+<script>
+async function call(path, body, outId) {
+  const out = document.getElementById(outId);
+  out.textContent = "Calling backend…";
+  try {
+    const res = await fetch(path, body ? {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    } : undefined);
+    out.textContent = JSON.stringify(await res.json(), null, 2);
+  } catch (e) {
+    out.textContent = "Error: " + e.message;
+  }
+}
+function runForecast() {
+  const sales = document.getElementById("sales").value.split(",").map(Number).filter(n => !Number.isNaN(n));
+  const stock = Number(document.getElementById("stock").value) || 0;
+  call("/api/forecast", { sales, stock, expiryDays: 25 }, "out-forecast");
+}
+function runSearch() { call("/api/search", { query: document.getElementById("query").value }, "out-search"); }
+function runAudit() { call("/api/password-audit", { password: document.getElementById("password").value }, "out-audit"); }
+function runHealth() { call("/api/health", null, "out-health"); }
+</script>
+</body>
+</html>
