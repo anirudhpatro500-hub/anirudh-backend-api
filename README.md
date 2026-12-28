@@ -6,11 +6,11 @@
 
 A live **serverless backend API** combining three of my projects into real HTTP endpoints — deployed free on Vercel, with an interactive playground page to try every endpoint from the browser.
 
-## 🌐 Live Playground
+## Live Playground
 
 Open the deployed site and test each API with one click — no tools needed.
 
-## 📡 Endpoints
+## Endpoints
 
 | Method | Route | Body | What it does |
 |---|---|---|---|
@@ -37,13 +37,13 @@ curl -X POST https://YOUR-DEPLOYMENT.vercel.app/api/forecast \
 }
 ```
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Node.js** serverless functions (zero dependencies)
 - **Vercel** free Hobby deployment
 - Input validation, CORS headers, proper HTTP status codes (200/400/405)
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 anirudh-backend-api/
@@ -56,14 +56,14 @@ anirudh-backend-api/
 └── README.md
 ```
 
-## 🚀 Run Locally
+## Run Locally
 
 ```bash
 npm i -g vercel
 vercel dev
 ```
 
-## 🔮 Future Improvements
+## Future Improvements
 
 - FastAPI + MongoDB version for DawaiPaas production backend
 - API-key authentication and rate limiting
