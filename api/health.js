@@ -4,7 +4,7 @@ module.exports = (req, res) => {
   res.status(200).json({
     status: "ok",
     service: "Anirudh Backend API",
-    version: "2.0.0",
+    version: "3.0.0",
     endpoints: [
       "GET  /api/health",
       "POST /api/forecast        { sales: number[], stock: number, expiryDays: number }",
@@ -22,6 +22,14 @@ module.exports = (req, res) => {
       "POST /api/gst             GST invoice totals / { action: validate-gstin, gstin }",
       "GET  /api/vision          VisionGuard counts (no video stored)",
       "POST /api/vision          { action: event, type: motion|entered|left, zone }",
+      "GET  /api/pomodoro        Pomodoro sessions + totals",
+      "POST /api/pomodoro        { minutes, label }",
+      "GET  /api/expense         Expenses + category totals",
+      "POST /api/expense         { amount, category, note }",
+      "GET  /api/kanban          Task board (todo/doing/done)",
+      "POST /api/kanban          { title, priority } or { action: move, id, column }",
+      "POST /api/trade           { prices, shortWindow, longWindow } educational backtest",
+      "GET  /api/weather?city=   WeatherNow forecast via Open-Meteo",
     ],
     note: "Demo persistence: in-memory state resets on cold start. Production path: MongoDB Atlas / Supabase. See BACKEND.md.",
     author: "Anirudh Patro",
