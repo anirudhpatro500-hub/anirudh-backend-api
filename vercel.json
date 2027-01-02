@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/pomodoro",
+      "destination": "/api/projects?action=pomodoro"
+    },
+    {
+      "source": "/api/expense",
+      "destination": "/api/projects?action=expense"
+    },
+    {
+      "source": "/api/kanban",
+      "destination": "/api/projects?action=kanban"
+    },
+    {
+      "source": "/api/trade",
+      "destination": "/api/projects?action=trade"
+    },
+    {
+      "source": "/api/weather",
+      "destination": "/api/projects?action=weather"
+    }
+  ]
+}
